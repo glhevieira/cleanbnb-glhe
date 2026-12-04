@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep TanStack file routing and per-leaf metadata; shared header/footer live in the root so navigation and legal links remain consistent.
+- Centralize service copy and business configuration in src/config/site.ts; render all service pages through one Landing to prevent divergence.
+- Use a shared Zod lead schema and pure tax-credit calculator for validation and tests; local-preview submissions never store data, report delivery, or emit conversion events.
+- Activate the explicitly chosen webhook only after it is configured with server-side validation; never expose private endpoint tokens in VITE variables.
+- Define all visual styles and semantic color roles in src/styles.css; coordinate visible coral CTAs in the shared header to enforce one highlighted action per viewport.
